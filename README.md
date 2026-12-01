@@ -20,7 +20,7 @@ O pedido inicial foi criar e publicar um dashboard HTML com três perguntas de n
 
 > Monte um dashboard em um único index.html usando os valores sanitizados. Mostre receita por modelo, volume por estado e frequência dos meios de pagamento. Adicione filtros combináveis de modelo, ano do veículo, pagamento, cidade e estado. Atualize os gráficos e os indicadores de vendas, receita e ticket médio juntos. Informe a moeda em USD e mostre uma mensagem quando o recorte estiver vazio. Use fundo grafite, texto claro e destaque coral. Inclua apenas os campos necessários.
 
-Durante a montagem, esclareci que o ano é o do veículo, delimitei os rankings e usei centavos inteiros para agregar valores. Usei o ChatGPT com Codex para gerar os arquivos. A edição no Canvas e a comparação com um agente de skill própria ficaram pendentes.
+Durante a montagem, esclareci que o ano é o do veículo, delimitei os rankings e usei centavos inteiros para agregar valores. Usei o ChatGPT com Codex para gerar os arquivos. Usei o Canvas para prototipar melhorias de responsividade e impressão. A versão publicada inclui filtros adaptados para celular, uma orientação sobre o ano do veículo, mensagens para recortes vazios e o botão **Baixar PDF**. O botão abre a janela de impressão do navegador, onde é possível salvar o recorte atual como PDF. A comparação com um agente de skill própria ficou pendente.
 
 ## Conferência
 
