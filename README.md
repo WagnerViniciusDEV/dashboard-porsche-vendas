@@ -24,8 +24,8 @@ Durante a montagem, esclareci que o ano é o do veículo, delimitei os rankings 
 
 ## Conferência
 
-A base inteira contém 100 vendas e receita registrada de US$ 12.827.800,50. Para reproduzir um recorte, escolha **Boston** no filtro Cidade e compare o resultado com as linhas dessa cidade na planilha. Use **Limpar filtros** para restaurar os totais.
+A base inteira contém 100 vendas e receita registrada de US$ 12.827.800,50. Para reproduzir um recorte, escolha **Boston** no filtro Cidade e mantenha os demais filtros em **Todos**. O painel publicado mostra **2 vendas** e **US$ 328.800,00** de receita registrada. Use **Limpar filtros** para restaurar os totais.
 
 ## Publicação
 
-O GitHub Pages está pendente. Para publicar, coloque index.html e README.md na raiz de um repositório público e selecione a raiz da branch principal como origem no GitHub Pages. Após verificar o painel publicado, registre o endereço aqui e envie o link do repositório à DIO.
+Publicado no GitHub Pages. [Abrir painel interativo](https://wagnerviniciusdev.github.io/dashboard-porsche-vendas/).
