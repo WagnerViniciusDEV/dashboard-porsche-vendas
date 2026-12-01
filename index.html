@@ -20,13 +20,29 @@ article{min-width:0}
  select{font-size:1rem;padding-inline:8px}
 }
 @media (max-width:360px){.filters{grid-template-columns:1fr}}
+
+.filter-status{margin-top:14px;color:var(--muted);font-size:.9rem;line-height:1.5;overflow-wrap:anywhere}
+.filters label{align-content:start}
+.filters button{align-self:start;margin-top:calc(1em + 7px)}
+.filters button:disabled{opacity:.6;cursor:default}
+select{scroll-margin-block:12px}
+button:focus-visible,select:focus-visible{outline-offset:3px}
+.empty-results{margin-top:22px;padding:18px;background:var(--panel);border:1px solid #585b66;border-radius:12px}
+.empty-results p+p{margin-top:6px}
+.row p{flex-wrap:wrap}
+.row span:last-child{margin-left:auto}
+@media screen and (max-width:600px){
+ #print-report,.filters button{width:100%}
+ .filters button{grid-column:1/-1;margin-top:0}
+ .charts{grid-template-columns:1fr}
+}
 @media print{
  @page{margin:12mm}
  :root{color-scheme:light;--paper:#fff;--panel:#fff;--ink:#18191c;--muted:#454545}
  *{print-color-adjust:exact}
  main{padding:0;max-width:none}
  h1{font-size:30pt}
- .filters,#print-report{display:none}
+ .filters,#print-report,.filter-status,#year-hint{display:none}
  .print-summary{display:block;margin-top:12px}
  .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
  .charts{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -37,9 +53,12 @@ article{min-width:0}
 }
 </style></head><body><main>
 <header class="report-header"><div><h1>Vendas Porsche</h1><p>Desempenho comercial por modelo, estado e meio de pagamento.</p></div><button id="print-report" type="button">Baixar PDF</button></header>
-<form class="filters" id="filters"><label>Modelo<select data-index="0"></select></label><label>Ano do modelo<select data-index="1" aria-describedby="year-hint"></select><small class="hint" id="year-hint">Ano do modelo do veículo.</small></label><label>Pagamento<select data-index="3"></select></label><label>Cidade<select data-index="4"></select></label><label>Estado<select data-index="5"></select></label><button type="reset">Limpar filtros</button></form>
+<form class="filters" id="filters" aria-label="Filtros de vendas"><label>Modelo<select data-index="0"></select></label><label>Ano do modelo<select data-index="1" aria-describedby="year-hint"></select></label><label>Pagamento<select data-index="3"></select></label><label>Cidade<select data-index="4"></select></label><label>Estado<select data-index="5"></select></label><button id="reset-filters" type="reset">Limpar filtros</button></form>
+<p class="hint" id="year-hint">O ano do modelo corresponde ao ano do veículo.</p>
+<p class="filter-status" id="filter-status"></p>
 <p class="print-summary" id="print-summary"></p>
 <section class="kpis" aria-live="polite"><article>Vendas<strong id="count"></strong></article><article>Receita registrada<strong id="revenue"></strong></article><article>Ticket médio<strong id="average"></strong></article></section>
+<section class="empty-results" id="empty-results" hidden><p>Nenhuma venda para os filtros selecionados.</p><p class="hint">Altere um filtro ou clique em Limpar filtros para voltar à base completa.</p></section>
 <section class="charts" id="charts"><article><h2>Quais modelos geram mais receita? (até 8)</h2><div id="models"></div></article><article><h2>Quais estados vendem mais? (até 8)</h2><div id="states"></div></article><article><h2>Como os clientes pagam?</h2><div id="payment"></div></article></section>
 <footer>Valores em USD. Ano do modelo é o ano do veículo. Fonte: <a href="https://hermes.dio.me/files/assets/8683bed0-cc33-4e06-bca9-04db9c31f9e2.xlsx">planilha sanitizada da DIO</a>.</footer>
 </main><script>
@@ -61,7 +80,6 @@ function aggregate(rows,index,amount){
 }
 function bars(id,items,format,limit){
  const target=at(id);target.replaceChildren();
- if(!items.length){const message=document.createElement('p');message.className='empty';message.textContent='Nenhuma venda para os filtros selecionados.';target.append(message);return;}
  for(const [key,value] of items.slice(0,limit)){
   const row=document.createElement('div');row.className='row';
   const text=document.createElement('p');
@@ -80,8 +98,13 @@ function render(){
   return label+' = '+control.value;
  });
  at('print-summary').textContent=activeFilters.length?'Filtros ativos — '+activeFilters.join(' · '):'Filtros — Todos';
+ at('filter-status').textContent=activeFilters.length?'Filtros ativos — '+activeFilters.join(' · '):'Mostrando todas as vendas';
+ at('reset-filters').disabled=activeFilters.length===0;
+ at('empty-results').hidden=rows.length>0;
+ at('charts').hidden=rows.length===0;
  const total=rows.reduce((sum,row)=>sum+row[2],0);
  at('count').textContent=rows.length;at('revenue').textContent=money(total);at('average').textContent=rows.length?money(total/rows.length):'—';
+ if(!rows.length)return;
  bars('models',aggregate(rows,0,r=>r[2]),money,8);
  bars('states',aggregate(rows,5,()=>1),n=>n+(n===1?' venda':' vendas'),8);
  bars('payment',aggregate(rows,3,()=>1),n=>n+(n===1?' venda':' vendas'),Infinity);
