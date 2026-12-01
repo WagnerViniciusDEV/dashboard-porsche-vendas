@@ -29,3 +29,7 @@ A base inteira contém 100 vendas e receita registrada de US$ 12.827.800,50. Par
 ## Publicação
 
 Publicado no GitHub Pages. [Abrir painel interativo](https://wagnerviniciusdev.github.io/dashboard-porsche-vendas/).
+
+## Portfólio DIO
+
+[Ver carrossel do portfólio (PDF)](./portfolio-dio.pdf).
